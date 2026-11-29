@@ -62,7 +62,8 @@ export function GameSystemProvider(props: Readonly<GameSystemProviderProps>) {
     if (!params.lobbyId) {
       return;
     }
-    socket.connect(`ws://${import.meta.env.VITE_BACKEND_URL}/ws/lobby/${params.lobbyId}`);
+    const wsBase = (import.meta.env.VITE_WS_URL ?? "").replace(/\/$/, "");
+    socket.connect(`${wsBase}/ws/lobby/${params.lobbyId}`);
 
     return () => {
       socket.disconnect();

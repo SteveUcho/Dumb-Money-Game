@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { LobbySignInModal } from "@/components/LobbySignInModal";
 import { useState } from "react";
 import useSWR from "swr";
+import { apiUrl } from "@/utils/api";
 
 interface Lobby {
   id: string;
@@ -58,14 +59,15 @@ const lobbies: Lobby[] = [
 
 function Lobbies() {
   const [showLobbySignInModal, setShowLobbySignInModal] = useState<string | null>(null);
-  const { data, mutate } = useSWR<LobbiesResponse>("/api/lobbies/all", {
+  const { data, mutate } = useSWR<LobbiesResponse>("/lobbies/all", {
     fallbackData: { lobbies },
   });
 
   const handleCreateLobby = async () => {
     try {
-      const response = await fetch("/api/lobbies/create", {
+      const response = await fetch(apiUrl("/lobbies/create"), {
         method: "POST",
+        credentials: "include",
       });
       const data = await response.json();
       console.log(data);

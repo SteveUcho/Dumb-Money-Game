@@ -16,6 +16,7 @@ import NotFound from "./pages/404";
 import { SessionProvider } from "@/contexts/sessionProvider";
 import { SWRConfig } from "swr";
 import GameWrapper from "./pages/GameWrapper";
+import { apiUrl } from "@/utils/api";
 
 const router = createBrowserRouter([
   {
@@ -74,8 +75,8 @@ const router = createBrowserRouter([
   },
 ]);
 
-const fetcher = async (url: string, init: any) => {
-  const res = await fetch(url, init);
+const fetcher = async (url: string, init?: RequestInit) => {
+  const res = await fetch(apiUrl(url), { ...init, credentials: "include" });
   // If the status code is not in the range 200-299,
   // we still try to parse and throw it.
   if (!res.ok) {

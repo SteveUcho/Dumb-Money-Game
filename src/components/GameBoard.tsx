@@ -147,7 +147,7 @@ export function GameBoard(props: Readonly<React.HtmlHTMLAttributes<HTMLDivElemen
   const setStockPriceHover = useSetAtom(stockPriceHoverAtom);
 
   const { data } = useSWR<ChartData>(
-    params.gameId ? `/api/game/stock-chart-points/${params.gameId}` : null,
+    params.gameId ? `/game/${params.gameId}/stock-chart-points` : null,
     {
       fallbackData: { players: playersDataPoints, stock: stockDataPoints },
     },
