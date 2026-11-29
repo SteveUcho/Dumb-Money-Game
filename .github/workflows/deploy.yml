@@ -31,7 +31,14 @@ jobs:
         run: bun install
 
       - name: Build project
+        env:
+          VITE_ORY_SDK_URL: ${{ vars.VITE_ORY_SDK_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_WS_URL: ${{ vars.VITE_WS_URL }}
         run: bun run build
+
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

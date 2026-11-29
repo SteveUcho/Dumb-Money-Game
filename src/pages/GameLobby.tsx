@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router";
 import type { WsMessage } from "@/types/GameSystemTypes";
 import useSWR from "swr";
 import { socket } from "@/contexts/GameSystem";
+import { apiUrl } from "@/utils/api";
 
 interface LobbyData {
   lobbyId: string;
@@ -58,12 +59,9 @@ function Lobby() {
   const { session } = useSession();
   const [connectionFailed, setConnectionFailed] = useState(false);
   const [messages, setMessages] = useState<WsMessage[]>([]);
-  const { data, mutate } = useSWR<LobbyData>(
-    params.lobbyId ? `/api/lobby/${params.lobbyId}` : null,
-    {
-      fallbackData: lobbyData,
-    },
-  );
+  const { data, mutate } = useSWR<LobbyData>(params.lobbyId ? `/lobby/${params.lobbyId}` : null, {
+    fallbackData: lobbyData,
+  });
   const conn = socket;
 
   useEffect(() => {
@@ -115,8 +113,9 @@ function Lobby() {
       data[key] = Number(value) || String(value);
     }
     try {
-      const res = await fetch(`/api/lobby/${params.lobbyId}`, {
+      const res = await fetch(apiUrl(`/lobby/${params.lobbyId}`), {
         method: "PUT",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
@@ -133,8 +132,9 @@ function Lobby() {
 
   const removePlayer = (playerId: string) => async () => {
     try {
-      const res = await fetch(`/api/lobby/${params.lobbyId}/remove-player/${playerId}`, {
+      const res = await fetch(apiUrl(`/lobby/${params.lobbyId}/remove-player/${playerId}`), {
         method: "DELETE",
+        credentials: "include",
       });
       if (!res.ok) {
         console.error("Failed to remove player:", res.statusText);
@@ -147,8 +147,9 @@ function Lobby() {
 
   const promotePlayer = (playerId: string) => async () => {
     try {
-      const res = await fetch(`/api/lobby/${params.lobbyId}/promote-player/${playerId}`, {
+      const res = await fetch(apiUrl(`/lobby/${params.lobbyId}/promote-player/${playerId}`), {
         method: "PUT",
+        credentials: "include",
       });
       if (!res.ok) {
         console.error("Failed to promote player:", res.statusText);
