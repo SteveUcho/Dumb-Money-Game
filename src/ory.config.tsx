@@ -4,10 +4,11 @@ const config: OryClientConfiguration = {
   sdk: {
     url: import.meta.env.VITE_ORY_SDK_URL,
   },
+  intl: {
+    locale: "en",
+  },
   project: {
     name: "Dumb Money Game",
-    default_locale: "en",
-    locale_behavior: "respect_accept_language",
     default_redirect_url: "/",
     registration_enabled: true,
     verification_enabled: false,

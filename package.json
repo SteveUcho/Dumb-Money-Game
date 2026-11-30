@@ -11,7 +11,7 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@ory/elements-react": "^1.1.0",
+    "@ory/elements-react": "^1.4.0",
     "@ory/kratos-client-fetch": "v26.2.0",
     "es-toolkit": "^1.47.0",
     "jotai": "^2.20.0",
